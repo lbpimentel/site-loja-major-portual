@@ -43,7 +43,13 @@ export default defineConfig(({mode}) => {
           historia: path.resolve(__dirname, 'historia.html'),
           patrono: path.resolve(__dirname, 'patrono.html'),
           privacidade: path.resolve(__dirname, 'privacidade.html'),
-          sisoriente: path.resolve(__dirname, 'sisoriente.html'),
+          // sisoriente.html NAO entra mais aqui de proposito: e a pagina de
+          // VENDA deste software (com preco e promessa de cobranca
+          // recorrente que o codigo nao implementa), e ia parar publicada em
+          // todo domínio de cliente -- inclusive indexada pelo Google como
+          // parte do site da Loja dele. O arquivo continua no repositorio,
+          // pendente de migrar para o projeto da landing page (auditoria QA,
+          // achado P0-01).
           fraternidadezap: path.resolve(__dirname, 'fraternidadezap.html'),
           balaustre: path.resolve(__dirname, 'balaustre.html'),
         },

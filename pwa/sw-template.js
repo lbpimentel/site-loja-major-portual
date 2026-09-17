@@ -25,7 +25,6 @@ const ASSETS_TO_CACHE = [
   '/historia.html',
   '/patrono.html',
   '/timbre.html',
-  '/sisoriente.html',
   '/fraternidadezap.html',
   '/balaustre.html',
   '/js/supabase-config.js',

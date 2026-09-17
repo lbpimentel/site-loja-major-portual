@@ -18,9 +18,9 @@ const PAGINAS_PUBLICAS = [
   '/historia.html',
   '/patrono.html',
   '/timbre.html',
-  '/privacidade.html',
-  // Landing comercial do SisOriente: e publica de proposito, nao area restrita.
-  '/sisoriente.html'
+  '/privacidade.html'
+  // sisoriente.html saiu do build do portal (achado P0-01 da auditoria QA):
+  // e a pagina de venda deste software, nao pode ir para o site do cliente.
 ];
 
 const PAGINAS_PROTEGIDAS = [

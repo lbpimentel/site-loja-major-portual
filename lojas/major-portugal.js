@@ -119,13 +119,27 @@ export default {
   // ---------------------------------------------------------------------------
   veneraveis: {
     chapeu: "HISTÓRIA E TRADIÇÃO",
-    titulo: "Galeria de Ex-Veneráveis",
+    titulo: "Galeria de Veneráveis",
     itens: [
+      {
+        nome: "Ir. Sérgio Castilho",
+        foto: "/img/veneraveis/sergio-castilho.webp",
+        cargo: "Venerável Mestre",
+        anos: "2026 — 2027 · Gestão atual",
+      },
       {
         nome: "Ir. Marcelo",
         foto: "/img/veneraveis/marcelo.webp",
         cargo: "Venerável Mestre",
-        anos: "2022 — 2023",
+        anos: "2025 — 2026",
+      },
+      {
+        // Foto ainda não recebida. Quando chegar, salve como
+        // public/img/veneraveis/willian.webp e troque o caminho abaixo.
+        nome: "Ir. Willian",
+        foto: "/img/veneraveis/sem-foto.webp",
+        cargo: "Venerável Mestre",
+        anos: "2024 — 2025",
       },
       {
         nome: "Ir. Elton",

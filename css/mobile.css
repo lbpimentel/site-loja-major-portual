@@ -477,6 +477,37 @@ html.light footer a:hover {
     color: var(--secondary) !important;
 }
 
+/* Site público no tema claro: textos que foram pensados para fundo escuro.
+   O cinza quase branco (slate-200) some no creme, e o âmbar claro fica fraco
+   (contraste ~2:1). Escopado em .site-publico para não alterar o Portal do
+   Membro, que compartilha este arquivo. */
+html.light .site-publico .text-slate-100,
+html.light .site-publico .text-slate-200 {
+    color: #2e2a22;
+}
+
+html.light .site-publico .text-amber-500,
+html.light .site-publico .text-amber-500\/50,
+html.light .site-publico .text-amber-500\/60,
+html.light .site-publico .text-amber-500\/70,
+html.light .site-publico .text-amber-500\/80 {
+    color: #8a6510; /* dourado escuro: ~5:1 sobre o creme */
+}
+
+html.light .site-publico .hover\:text-amber-300:hover {
+    color: #5e450a;
+}
+
+/* "Liberdade" do hero: no tema claro a foto de fundo fica clara. */
+html.light .site-publico .text-amber-400 {
+    color: #9a7213;
+}
+
+/* Cabeçalho da página de privacidade: o slate-950/50 virava uma faixa cinza. */
+html.light .site-publico header.bg-slate-950\/50 {
+    background-color: rgba(244, 238, 223, 0.85);
+}
+
 /* Logo overlay on light mode */
 html.light .bg-logo-overlay {
     opacity: 0.04 !important;

@@ -47,6 +47,74 @@
             border: 1px solid rgba(255, 255, 255, 0.05);
             border-radius: 1rem;
         }
+        /* === Os Três Pilares: cartões em alto relevo que acendem no hover === */
+        .pilar-card {
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(160deg, rgba(40, 40, 40, 0.92) 0%, rgba(20, 20, 20, 0.9) 45%, rgba(10, 10, 10, 0.94) 100%);
+            border: 1px solid rgba(255, 255, 255, 0.07);
+            border-top-color: rgba(255, 255, 255, 0.16);
+            box-shadow:
+                inset 0 1px 0 rgba(255, 255, 255, 0.08),   /* luz batendo no topo */
+                inset 0 -3px 0 rgba(0, 0, 0, 0.55),        /* sombra na base */
+                0 2px 4px rgba(0, 0, 0, 0.45),
+                0 22px 45px -14px rgba(0, 0, 0, 0.85);     /* cartão "solto" do fundo */
+            transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.5s ease, border-color 0.5s ease;
+        }
+        /* Halo dourado que nasce no topo do cartão quando ele acende. */
+        .pilar-card::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(ellipse 80% 55% at 50% 0%, rgba(233, 195, 73, 0.16), transparent 70%);
+            opacity: 0;
+            transition: opacity 0.5s ease;
+            pointer-events: none;
+        }
+        .pilar-card > * { position: relative; }
+        .pilar-card:hover {
+            transform: translateY(-8px);
+            border-color: rgba(233, 195, 73, 0.55);
+            box-shadow:
+                inset 0 1px 0 rgba(233, 195, 73, 0.4),
+                inset 0 -3px 0 rgba(0, 0, 0, 0.55),
+                0 0 0 1px rgba(233, 195, 73, 0.2),
+                0 0 45px rgba(233, 195, 73, 0.22),
+                0 32px 60px -16px rgba(0, 0, 0, 0.9);
+        }
+        .pilar-card:hover::before { opacity: 1; }
+
+        .pilar-icone {
+            border: 1px solid rgba(233, 195, 73, 0.3);
+            background: radial-gradient(circle at 50% 30%, rgba(255, 255, 255, 0.06), rgba(0, 0, 0, 0.35));
+            box-shadow:
+                inset 0 2px 3px rgba(255, 255, 255, 0.07),
+                inset 0 -4px 8px rgba(0, 0, 0, 0.6),
+                0 6px 14px rgba(0, 0, 0, 0.5);
+            transition: border-color 0.5s ease, background 0.5s ease, box-shadow 0.5s ease;
+        }
+        .pilar-icone .material-symbols-outlined { transition: text-shadow 0.5s ease, transform 0.5s ease; }
+        .pilar-card:hover .pilar-icone {
+            border-color: rgba(233, 195, 73, 0.9);
+            background: radial-gradient(circle at 50% 30%, rgba(233, 195, 73, 0.28), rgba(233, 195, 73, 0.06));
+            box-shadow:
+                inset 0 2px 3px rgba(255, 255, 255, 0.12),
+                0 0 22px rgba(233, 195, 73, 0.5),
+                0 0 50px rgba(233, 195, 73, 0.2);
+        }
+        .pilar-card:hover .pilar-icone .material-symbols-outlined {
+            color: #f5d77a;
+            text-shadow: 0 0 14px rgba(233, 195, 73, 0.9);
+            transform: scale(1.08);
+        }
+        .pilar-titulo, .pilar-texto { transition: color 0.5s ease, text-shadow 0.5s ease; }
+        .pilar-card:hover .pilar-titulo { color: #e9c349; text-shadow: 0 0 18px rgba(233, 195, 73, 0.35); }
+        .pilar-card:hover .pilar-texto { color: #cbd5e1; }
+
+        @media (prefers-reduced-motion: reduce) {
+            .pilar-card, .pilar-card:hover, .pilar-card:hover .pilar-icone .material-symbols-outlined { transform: none; }
+        }
+
         .bg-logo-overlay {
             position: fixed;
             top: 50%;
@@ -300,12 +368,12 @@
         </div>
         <div class="grid grid-cols-1 md:grid-cols-3 gap-12">
             <!-- @each valores.itens -->
-            <div class="glass-card p-12 text-center group hover:border-secondary/40 transition-all duration-500">
-                <div class="mb-8 inline-flex items-center justify-center w-20 h-20 border border-secondary/30 rounded-full group-hover:bg-secondary/5 transition-colors">
+            <div class="glass-card pilar-card p-12 text-center">
+                <div class="pilar-icone mb-8 inline-flex items-center justify-center w-20 h-20 rounded-full">
                     <span class="material-symbols-outlined text-4xl text-secondary">{{item.icone}}</span>
                 </div>
-                <h3 class="font-newsreader text-2xl mb-6">{{item.titulo}}</h3>
-                <p class="text-slate-400">{{item.descricao}}</p>
+                <h3 class="pilar-titulo font-newsreader text-2xl mb-6">{{item.titulo}}</h3>
+                <p class="pilar-texto text-slate-400">{{item.descricao}}</p>
             </div>
             <!-- @endeach -->
         </div>
